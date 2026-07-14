@@ -1,0 +1,11 @@
+@font-face {
+  font-family: 'Hudson NY Pro';
+  src:
+    local('Hudson NY Pro Regular'),
+    local('Hudson-NY-Pro-Regular'),
+    url('HudsonNYPro-Regular.woff2') format('woff2'),
+    url('HudsonNYPro-Regular.woff') format('woff'),
+    url('HudsonNYPro-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
