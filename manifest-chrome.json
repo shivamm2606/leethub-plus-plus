@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "LeetHub++",
+  "description": "Sync accepted LeetCode solutions to GitHub in one clean commit",
+  "version": "__LH_VERSION__",
+  "action": {
+    "default_icon": "assets/logo/leethub-plus-logo-128.png",
+    "default_popup": "extension-panel.html",
+    "default_title": "LeetHub++ - sync accepted solutions to GitHub"
+  },
+  "icons": {
+    "16": "assets/logo/leethub-plus-logo-16.png",
+    "48": "assets/logo/leethub-plus-logo-48.png",
+    "128": "assets/logo/leethub-plus-logo-128.png"
+  },
+  "background": {
+    "service_worker": "scripts/browser/extension-runtime.js"
+  },
+  "permissions": ["storage", "webNavigation", "identity"],
+  "content_scripts": [
+    {
+      "matches": ["https://leetcode.com/*"],
+      "js": ["scripts/leetcode/submission-uploader.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
